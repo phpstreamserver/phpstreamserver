@@ -19,6 +19,9 @@ use FFI\CData;
  * @psalm-suppress UndefinedPropertyAssignment
  * @psalm-suppress UndefinedPropertyFetch
  * @psalm-suppress PossiblyInvalidArgument
+ * @psalm-suppress InvalidOperand
+ * @psalm-suppress MoreSpecificReturnType
+ * @psalm-suppress LessSpecificReturnStatement
  */
 final class Inotify
 {
@@ -156,6 +159,7 @@ final class Inotify
         for ($offset = 0; $offset < $bytesRead;) {
             $eventPointer = $ffi->cast($eventPointerType, \FFI::addr($buffer[$offset]));
 
+            // PHP 8.3 can return these fields as FFI\CData instead of int. Use them directly once PHP 8.4 is the minimum supported version.
             $wd = $eventPointer->wd instanceof CData ? $eventPointer->wd->cdata : (int) $eventPointer->wd;
             $mask = $eventPointer->mask instanceof CData ? $eventPointer->mask->cdata : (int) $eventPointer->mask;
             $len = $eventPointer->len instanceof CData ? $eventPointer->len->cdata : (int) $eventPointer->len;

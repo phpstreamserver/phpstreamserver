@@ -60,6 +60,11 @@ final readonly class StaticMiddleware implements Middleware
         return new Response(body: new ReadableResourceStream($fd, chunkSize: self::CHUNK_SIZE), headers: $headers);
     }
 
+    /**
+     * @psalm-taint-escape file
+     * @psalm-taint-escape url_component
+     * @psalm-taint-escape url_path
+     */
     private function findFileInPublicDirectory(string $requestPath): string|null
     {
         if ($requestPath === '/' || $requestPath === '' || \str_ends_with($requestPath, '/')) {

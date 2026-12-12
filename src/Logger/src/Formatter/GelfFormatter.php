@@ -28,7 +28,7 @@ final readonly class GelfFormatter implements Formatter
 
     private string $hostName;
 
-    public function __construct(string $hostName = null, private bool $includeStacktraces = false)
+    public function __construct(string|null $hostName = null, private bool $includeStacktraces = false)
     {
         $this->hostName = $hostName ?? \gethostname();
     }

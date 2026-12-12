@@ -127,6 +127,7 @@ final class FSEvents
             $events = &$this->events;
             $this->callback = static function (mixed $streamRef, mixed $clientCallBackInfo, int $numEvents, mixed $eventPaths, mixed $eventFlags, mixed $eventIds) use (&$events): void {
                 for ($index = 0; $index < $numEvents; ++$index) {
+                    // PHP 8.3 can return the flags as FFI\CData instead of int. Use them directly once PHP 8.4 is the minimum supported version.
                     $flags = $eventFlags[$index];
                     $events[] = [
                         'path' => \FFI::string($eventPaths[$index]),

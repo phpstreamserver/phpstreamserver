@@ -146,13 +146,21 @@ final class Multipart
             return '';
         }
 
-        return \fread($this->stream, $length);
+        if (false === $data = \fread($this->stream, $length)) {
+            throw new \RuntimeException('Unable to read the multipart stream');
+        }
+
+        return $data;
     }
 
     public function getContents(): string
     {
         try {
-            return \stream_get_contents($this->stream, $this->getSize(), $this->offset + $this->headersSize + 2);
+            if (false === $data = \stream_get_contents($this->stream, $this->getSize(), $this->offset + $this->headersSize + 2)) {
+                throw new \RuntimeException('Unable to read the multipart stream');
+            }
+
+            return $data;
         } finally {
             $this->seek(0, SEEK_END);
         }

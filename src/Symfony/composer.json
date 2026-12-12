@@ -22,6 +22,7 @@
         "php": ">=8.2",
         "ext-pcntl": "*",
         "ext-posix": "*",
+        "ext-filter": "*",
         "phpstreamserver/core": "^0.12",
         "phpstreamserver/http-server": "^0.12",
         "psr/log": "^3.0",

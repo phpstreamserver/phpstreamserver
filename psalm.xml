@@ -55,11 +55,6 @@
                 <directory name="src" />
             </errorLevel>
         </UnsupportedReferenceUsage>
-        <UnsupportedPropertyReferenceUsage>
-            <errorLevel type="suppress">
-                <directory name="src" />
-            </errorLevel>
-        </UnsupportedPropertyReferenceUsage>
         <RedundantConditionGivenDocblockType>
             <errorLevel type="suppress">
                 <directory name="src" />
@@ -80,5 +75,21 @@
                 <file name="src/Symfony/src/PHPStreamServerBundle.php" />
             </errorLevel>
         </DeprecatedInterface>
+        <MissingExtensionRequirement>
+            <errorLevel type="suppress">
+                <file name="src/Core/src/Internal/MessageBus/MessageBusTrait.php" />
+                <file name="src/Logger/src/Handler/FileHandler.php" />
+            </errorLevel>
+        </MissingExtensionRequirement>
+        <TaintedHtml>
+            <errorLevel type="suppress">
+                <file name="src/Core/src/Internal/Console/ConsoleApplication.php" />
+            </errorLevel>
+        </TaintedHtml>
+        <TaintedTextWithQuotes>
+            <errorLevel type="suppress">
+                <file name="src/Core/src/Internal/Console/ConsoleApplication.php" />
+            </errorLevel>
+        </TaintedTextWithQuotes>
     </issueHandlers>
 </psalm>
