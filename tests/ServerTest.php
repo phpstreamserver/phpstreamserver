@@ -16,4 +16,12 @@ final class ServerTest extends PHPSSTestCase
 
         $this->assertInstanceOf(ServerStatus::class, $serverStatus, 'Server did not return a ServerStatus instance');
     }
+
+    public function testStartReportsAlreadyRunning(): void
+    {
+        \exec(\phpss_create_command('start -d --no-color'), $output, $exitCode);
+
+        $this->assertSame(1, $exitCode);
+        $this->assertSame(['✗ PHPStreamServer is already running'], $output);
+    }
 }
